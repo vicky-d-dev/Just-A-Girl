@@ -1,4 +1,6 @@
 .home-search {
+  position: relative;
+  z-index: 6;
   padding: 0.55rem var(--container-padding-inline) 0;
 }
 

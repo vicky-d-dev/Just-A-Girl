@@ -68,13 +68,23 @@ const SearchBar = ({
     <div className={`searchbar ${className}`.trim()} ref={wrapRef}>
       <form className="searchbar__form" onSubmit={handleSubmit}>
         <input
-          type="text"
+          type="search"
           className="searchbar__input"
           placeholder={placeholder}
           value={value}
+          inputMode="search"
+          enterKeyHint="search"
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          aria-label={placeholder}
+          aria-autocomplete="list"
           onFocus={() => setFocused(true)}
           onChange={(event) => onChange(event.target.value)}
         />
+        <button type="submit" className="searchbar__submit">
+          Search
+        </button>
       </form>
 
       {showDrop && (
@@ -85,6 +95,7 @@ const SearchBar = ({
                 key={product.id}
                 type="button"
                 className="searchbar__item"
+                onMouseDown={(event) => event.preventDefault()}
                 onClick={() => handlePick(product)}
               >
                 <img
