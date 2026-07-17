@@ -1,0 +1,159 @@
+.sea {
+  background: var(--color-nav-bg);
+  padding: var(--space-xl) 8%;
+}
+
+.sea-empty a {
+  min-height: 54px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sea-links {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.sea-links a {
+  text-decoration: none;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(205, 86, 86, 0.1);
+  border-radius: 999px;
+  padding: 0.72rem 1rem;
+  font-size: 0.92rem;
+}
+
+.sea-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.sea-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sea-meta {
+  margin: 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.sea-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sea-sort label {
+  font-size: 0.92rem;
+  color: #555;
+}
+
+.sea-sort select {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fffaf8;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.sea-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.sea-empty {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  text-align: center;
+}
+
+.sea-empty h2,
+.sea-empty p {
+  margin: 0;
+}
+
+.sea-empty p {
+  color: #666;
+}
+
+.sea-pages {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.sea-page {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eee;
+  color: #333;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sea-page.is-on {
+  background: #cd5656;
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .sea {
+    padding: var(--space-xl) 6%;
+  }
+}
+
+@media (max-width: 768px) {
+  .sea {
+    padding: var(--space-lg) 5%;
+  }
+
+  .sea-grid {
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sea-sort {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 360px) {
+  .sea {
+    padding: var(--space-lg) 4%;
+  }
+
+  .sea-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

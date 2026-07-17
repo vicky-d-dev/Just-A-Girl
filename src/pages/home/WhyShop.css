@@ -1,0 +1,162 @@
+.whyshop-section {
+  width: 100%;
+  /* margin: 0 8%; */
+  padding: var(--space-lg) 8%;
+  background: var(--color-nav-bg);
+}
+
+/* ICON */
+.whyshop-icon {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: var(--color-secondary);
+}
+
+/* HEADER */
+.whyshop-header {
+  text-align: left;
+  margin-bottom: var(--space-lg);
+}
+
+.whyshop-header h2 {
+  font-size: 2rem;
+  color: var(--color-text);
+  margin-bottom: 10px;
+  font-family: var(--font-body);
+}
+
+.whyshop-header p {
+  max-width: 620px;
+  font-size: 0.98rem;
+  color: #666;
+  line-height: 1.65;
+}
+
+/* GRID */
+.whyshop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* CARD */
+.whyshop-card {
+  background: var(--color-bg);
+  border-radius: 20px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 25px rgba(175, 62, 62, 0.06);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* HOVER */
+.whyshop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(175, 62, 62, 0.1);
+}
+
+/* OPTIONAL PREMIUM TOUCH */
+.whyshop-card:hover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 4px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+/* TEXT */
+.whyshop-card h3 {
+  font-size: 1rem;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.whyshop-card p {
+  font-size: 0.92rem;
+  color: #666;
+  line-height: 1.65;
+}
+
+/* TABLET */
+@media (max-width: 920px) {
+  .whyshop-section {
+    padding: var(--space-lg) 8%;
+  }
+
+  .whyshop-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .whyshop-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .whyshop-header p {
+    font-size: 0.95rem;
+  }
+
+  .whyshop-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .whyshop-card {
+    padding: 20px 18px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .whyshop-section {
+    padding: var(--space-md) 8%;
+  }
+
+  .whyshop-header {
+    margin-bottom: 24px;
+  }
+
+  .whyshop-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .whyshop-header p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .whyshop-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .whyshop-card {
+    padding: 16px 15px;
+    border-radius: 14px;
+  }
+
+  .whyshop-icon {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .whyshop-card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  .whyshop-card p {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .whyshop-card:hover {
+    transform: none;
+  }
+
+  .whyshop-card:hover::before {
+    display: none;
+  }
+}

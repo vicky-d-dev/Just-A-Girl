@@ -1,0 +1,530 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600;700&display=swap');
+
+.product-card,
+.item {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+   background-color: #EAEBD0;
+  border-radius: 10px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+   font-family: 'Poppins', sans-serif;
+}
+.product-card__image-container,
+.item-image-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+
+}
+.product-card__image-container img,
+.item-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  transition: transform 0.4s ease-in-out;
+}
+.product-card__image-container:hover img,
+.item-image-container:hover img {
+  transform: scale(1.2); /* Zooms in */
+}
+.product-card__wishlist,
+.heart-icon{
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  height: 40px;
+  width: 40px;
+  background-color: #fff;
+  border-radius: 11px;
+  opacity: 0.6;
+  border: none;
+}
+.heart-icon--active {
+  opacity: 1;
+  background-color: #fff7f7;
+  box-shadow: 0 8px 18px rgba(205, 86, 86, 0.12);
+}
+.heart{
+ position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #EAEBD0;
+  font-size: 20px;
+  cursor: pointer;
+
+}
+.heart:hover{
+  color: #CD5656;
+}
+.heart-icon--active .heart {
+  color: #CD5656;
+}
+.product-card__quick-view,
+.quick-view-bar {
+  position: absolute;
+  bottom: -100%; /* Hidden below image */
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background-color: rgba(205, 86, 86, 0.9);
+  color: white;
+  text-align: center;
+  line-height: 30px;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: bottom 0.3s ease;
+ 
+}
+
+.product-card__image-container:hover .product-card__quick-view,
+.item-image-container:hover .quick-view-bar {
+  bottom: 0;
+}
+.product-card__image-container a,
+.item-image-container a{
+  text-decoration: none;
+  color: #000;
+
+}
+
+
+.product-card__details,
+.item-details{
+  padding: 15px 12px;
+  text-align: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+ 
+}
+.product-card__name a,
+.product-name a{
+  text-decoration: none;
+  color: #000;
+}
+.product-card__name h4,
+.product-name h4{
+  
+  font-weight: 700;
+   font-size: 0.9rem;
+   height: 30px;
+   line-height: 1.2;
+   letter-spacing: 0.58px;
+   /* background-color: #fff; */
+  
+
+}
+.product-card__description,
+.write-up{
+  
+  font-weight: 600;
+  font-size: 0.7rem;
+  color: #666;
+    display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  height: 55px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* background-color: #fff; */
+  margin-top: 5px;
+ 
+}
+.product-card__footer,
+.price-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Push price and button apart */
+  margin-top: 10px;
+  gap: 0; /* You don't need gap with space-between */
+  
+}
+.product-card__price,
+.price{
+  
+  font-weight: 600;
+  color: #000;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+}
+.product-card__cta,
+.add-to-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* padding: 4px 12px;   */
+      /* Controls vertical and horizontal size */
+  border-radius: 15px;
+  background-color: #CD5656;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  margin: 0;
+  vertical-align: middle;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-to-cart--added {
+  background-color: transparent;
+  color: #000;
+  border: 2px solid #CD5656;
+  box-shadow: none;
+}
+/* ================================
+   HOMEPAGE TOP SELLING VARIANTS
+   Put this at the very bottom
+================================ */
+
+/* smaller tiles (side ones) */
+.item--small .item-image-container {
+  height: 170px;
+}
+
+/* bigger center tile */
+.item--featured .item-image-container {
+  height: 420px;
+}
+
+/* make sure the image still fits nicely */
+.item--small .item-image-container img,
+.item--featured .item-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* slightly elevate the center text */
+.item--featured .product-name h4 {
+  font-size: 1.05rem;
+  height: auto; /* remove the forced 30px height in featured */
+}
+
+.item--featured .price {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* OPTIONAL: homepage clean look (no extra padding) */
+.item--small .item-details,
+.item--featured .item-details {
+  padding: 12px 12px;
+}
+.item--small,
+.item--featured {
+  background-color: transparent;
+}
+
+
+/* 📌 Smallest devices (≤ 320px) */
+@media screen and (max-width: 320px) {
+  .item {
+    max-width: 160px;
+  }
+  .item-image-container {
+    height: 110px;
+  }
+  .heart{
+   
+    font-size: 16px;
+  }
+  .heart-icon{
+    height: 30px;
+    width: 30px;
+    top: 8%;
+    right: 5%;
+    border-radius: 8px;
+  }
+  .quick-view-bar {
+    height: 20px;
+    font-size: 12px;
+    line-height: 25px;
+  }
+  .item-details{
+    padding: 10px 10px;
+  }
+  .item-details h4 {
+    font-size: 0.65rem;
+    height: 25px;
+
+  }
+  .write-up {
+    font-size: 0.5rem;
+    height: 45px;
+    margin-top: 3px;
+
+  }
+ .price-btn {
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Push price and button to ends */
+    /* Remove height: 16px; */
+    width: 100%;
+    /* background-color: #fff; */
+  }
+  .price {
+    font-size: 0.55rem;
+    line-height: 1.2;
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+  }
+  .add-to-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    height: 18px;
+    font-weight: 400;
+    font-size: 0.55rem;
+    border-radius: 12px;
+    margin: 0;
+    vertical-align: middle;
+  }
+}
+/* 📱 Smaller phones (321px – 359px) */
+@media screen and (min-width: 321px) and (max-width: 359.98px) {
+  .item {
+    max-width: 170px;
+  }
+  .item-image-container {
+    height: 120px;
+  }
+  .heart {
+    font-size: 16px;
+  }
+  .heart-icon {
+    height: 30px;
+    width: 30px;
+    top: 8%;
+    right: 5%;
+    border-radius: 8px;
+  }
+  .quick-view-bar {
+    height: 20px;
+    font-size: 12px;
+    line-height: 25px;
+  }
+  .item-details {
+    padding: 10px 10px;
+  }
+  .item-details h4 {
+    font-size: 0.7rem;
+    height: 25px;
+  }
+  .write-up {
+    font-size: 0.55rem;
+    height: 45px;
+    margin-top: 3px;
+  }
+  .price-btn {
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Push price and button to ends */
+    width: 100%;
+    /* background-color: #fff; */
+  }
+  .price {
+    font-size: 0.65rem;
+    line-height: 1.2;
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+  }
+  .add-to-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    height: 21px;
+    font-weight: 400;
+    font-size: 0.65rem;
+    border-radius: 12px;
+    margin: 0;
+    vertical-align: middle;
+  }
+}
+/* 📱 Extra small devices (360px – 575px) */
+@media screen and (min-width: 360px) and (max-width: 575.98px) {
+  .item {
+    max-width: 180px;
+    width: 100%;
+    margin: 8px auto;
+    border-radius: 10px;
+    box-shadow: 0px 1px 3px rgba(0,0,0,0.08);
+  }
+  .item-image-container {
+    height: 130px;
+    border-radius: 10px 10px 0 0;
+  }
+  .item-image-container img {
+    border-radius: 10px 10px 0 0;
+  }
+  .item-details {
+    padding: 10px 12px;
+    gap: 4px;
+  }
+  .item-details h4 {
+    font-size: 0.75rem;
+    height: 28px;
+  }
+  .write-up {
+    font-size: 0.55rem;
+    height: 40px;
+    margin-top: 4px;
+  }
+  .price-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 6px;
+    /* background-color: #fff; */
+  }
+  .price {
+    font-size: 0.65rem;
+    line-height: 1.2;
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+  }
+  .add-to-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+    margin: 0;
+    vertical-align: middle;
+  }
+  .heart-icon {
+    height: 30px;
+    width: 30px;
+    top: 8%;
+    right: 5%;
+    border-radius: 8px;
+  }
+  .heart {
+    font-size: 16px;
+  }
+  .quick-view-bar {
+    height: 20px;
+    font-size: 12px;
+    line-height: 25px;
+  }
+}
+
+/* Small devices (landscape phones ≥ 576px and < 768px) */
+@media screen and (min-width: 576px) and (max-width: 767.98px) {
+  .item {
+    max-width: 200px;
+  }
+  .item-image-container {
+    height: 150px;
+  }
+  .item-details h4 {
+    font-size: 0.8rem;
+  }
+  .write-up {
+    font-size: 0.6rem;
+  }
+  .price {
+    font-size: 0.7rem;
+  }
+  .add-to-cart {
+    height: 25px;
+    width: 80px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Medium devices (tablets ≥ 768px and < 992px) */
+@media screen and (min-width: 768px) and (max-width: 991.98px) {
+  .item {
+    max-width: 220px;
+  }
+  .item-image-container {
+    height: 170px;
+  }
+  .item-details h4 {
+    font-size: 0.85rem;
+  }
+  .write-up {
+    font-size: 0.65rem;
+  }
+  .price {
+    font-size: 0.75rem;
+  }
+  .add-to-cart {
+    height: 28px;
+    width: 90px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Large devices (desktops ≥ 992px and < 1200px) */
+@media screen and (min-width: 992px) and (max-width: 1199.98px) {
+  .item {
+    max-width: 270px;
+  }
+  .item-image-container {
+    height: 190px;
+  }
+  .item-details h4 {
+    font-size: 0.9rem;
+  }
+  .write-up {
+    font-size: 0.7rem;
+  }
+  .price {
+    font-size: 0.8rem;
+  }
+  .add-to-cart {
+    height: 30px;
+    width: 100px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Extra large devices (large desktops ≥ 1200px) */
+@media screen and (min-width: 1200px) {
+  .item {
+    max-width: 300px;
+  }
+  .item-image-container {
+    height: 200px;
+  }
+  .item-details h4 {
+    font-size: 0.95rem;
+  }
+  .write-up {
+    font-size: 0.75rem;
+  }
+  .price {
+    font-size: 0.85rem;
+  }
+  .add-to-cart {
+    height: 32px;
+    width: 110px;
+    font-size: 0.85rem;
+  }
+}
+
+

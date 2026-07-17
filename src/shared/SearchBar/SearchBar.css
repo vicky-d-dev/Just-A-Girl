@@ -1,0 +1,139 @@
+.searchbar {
+  width: 100%;
+  position: relative;
+}
+
+.searchbar__form {
+  width: 100%;
+}
+
+.searchbar__input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  border: 1px solid rgba(205, 86, 86, 0.16);
+  border-radius: 999px;
+  background: #fffdfc;
+  color: var(--color-text);
+  font-size: 0.94rem;
+  padding: 0 18px;
+  outline: 0;
+}
+
+.searchbar__input::placeholder {
+  color: #9a8f8f;
+}
+
+.searchbar__drop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 35;
+  background: #fffdfc;
+  border: 1px solid rgba(205, 86, 86, 0.1);
+  border-radius: 18px;
+  box-shadow: 0 14px 28px rgba(18, 18, 18, 0.08);
+  overflow: hidden;
+}
+
+.searchbar__item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.72rem 0.95rem;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.searchbar__item + .searchbar__item {
+  border-top: 1px solid rgba(18, 18, 18, 0.06);
+}
+
+.searchbar__item:hover {
+  background: rgba(234, 235, 208, 0.45);
+}
+
+.searchbar__thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
+
+.searchbar__meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.searchbar__name {
+  color: var(--color-text);
+  font-size: 0.86rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.searchbar__price {
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.searchbar__empty {
+  padding: 0.95rem 1rem;
+  color: #6c6363;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 540px) {
+  .searchbar__input {
+    height: 40px;
+    padding: 0 16px;
+  }
+
+  .searchbar__item {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+    padding: 0.68rem 0.85rem;
+  }
+
+  .searchbar__thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+  }
+
+  .searchbar__name,
+  .searchbar__price {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .searchbar__input {
+    height: 38px;
+    padding: 0 14px;
+  }
+
+  .searchbar__item {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 9px;
+    padding: 0.64rem 0.8rem;
+  }
+
+  .searchbar__thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+}
