@@ -3,11 +3,11 @@ import { useParams } from "react-router-dom";
 import { ProductContext } from "../products/ProductContext";
 import ProductDisplay from "../sections/product/ProductDisplay";
 
-const Product = () => {
+const ProductDetails = () => {
   const { products } = useContext(ProductContext);
   const { productId } = useParams();
   const product = products.find((p) => p.id === Number(productId));
-  
+
   return (
     <div className="shoP-PRO">
       <ProductDisplay product={product} />
@@ -15,5 +15,4 @@ const Product = () => {
   );
 };
 
-export default Product;
-
+export default ProductDetails;

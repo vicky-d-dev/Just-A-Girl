@@ -4,7 +4,7 @@ import ProductProvider from "../products/ProductContext";
 import ShopCategory from "../pages/ShopCategory";
 
 // Thirteen products give us a second page even if the real catalog changes.
-jest.mock("../products/products", () =>
+jest.mock("../products/catalog", () =>
   Array.from({ length: 13 }, (_, index) => ({
     id: index + 1,
     name: `Accessory ${index + 1}`,

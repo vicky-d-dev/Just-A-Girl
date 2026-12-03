@@ -7,7 +7,7 @@ import ScrollToTop from './layout/ScrollToTop';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import ShopCategory from './pages/ShopCategory';
-import Product from './pages/Product';
+import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
 import Checkout from './pages/Checkout';
@@ -42,7 +42,7 @@ function App() {
             <Route path="/girlyspacedecor" element={<ShopCategory category={"Girly Heaven"} />} />
 
             {/* Product detail */}
-            <Route path="/product/:productId" element={<Product />} />
+            <Route path="/product/:productId" element={<ProductDetails />} />
 
             {/* Cart / Wishlist / Auth */}
             <Route path="/cart" element={<Cart />} />

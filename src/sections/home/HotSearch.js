@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import products from "../../products/products";
+import products from "../../products/catalog";
 import ProductCard from "../../shared/ProductCard";
 import "../../styles/sections/home/HotSearch.css";
 

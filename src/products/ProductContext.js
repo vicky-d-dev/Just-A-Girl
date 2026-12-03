@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState } from "react";
-import products from "./products";
+import products from "./catalog";
 
 export const ProductContext = createContext();
 

@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
-import products from "../../products/products";
+import products from "../../products/catalog";
 import ProductCard from "../../shared/ProductCard";
 import "../../styles/sections/home/TopSellers.css";
 

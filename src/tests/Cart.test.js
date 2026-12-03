@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import ProductProvider from "../products/ProductContext";
 import Cart from "../pages/Cart";
 
-jest.mock("../products/products", () => [
+jest.mock("../products/catalog", () => [
   { id: 1, name: "Bag", price: "4,000" },
   { id: 2, name: "Scarf", price: "1,500" },
 ]);

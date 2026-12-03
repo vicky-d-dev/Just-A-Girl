@@ -68,6 +68,7 @@ npm run build
 - `src/sections` groups each page's own pieces; `src/shared` holds components used in multiple places. Site navigation and the footer live in `src/layout`.
 - `src/styles` follows the same paths: for example, `src/sections/home/TopSellers.js` uses `src/styles/sections/home/TopSellers.css`. Pages only have styles when needed.
 - `src/pages/services` holds the services overview, consultations, and personal shopper screens. They reuse `ServiceIntro` and `ServiceCards` from `src/sections/services`. Tracking, returns, and policies live in `src/pages/support`.
+- `src/pages/ProductDetails.js` displays one product; `src/products/catalog.js` lists all products.
 - `src/products` contains the catalog, search rules, and cart/wishlist state. Imported images stay in `src/assets`.
 - `src/tests` holds the tests. Run them once with `npm test -- --watchAll=false --runInBand`. The runner loads `src/setupTests.js` automatically.
 
