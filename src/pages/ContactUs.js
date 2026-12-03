@@ -1,10 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Link } from "react-router-dom";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import {
-  faClock,
-  faEnvelope,
-  faLocationDot,
   faPaperPlane,
   faPhone,
 } from "@fortawesome/free-solid-svg-icons";
@@ -12,39 +10,32 @@ import contactImage from "../assets/hero/homechat.jpg";
 import Button from "../shared/Button/Button";
 import "./ContactUs.css";
 
-const supportTopics = [
-  {
-    title: "Order Help",
-    text: "Reach out if you need updates, changes, or help with an order already placed.",
-  },
-  {
-    title: "Product Questions",
-    text: "Need help choosing the right item or understanding a product before you buy?",
-  },
-  {
-    title: "Shipping & Returns",
-    text: "We can guide you through delivery questions, return concerns, or damaged-item issues.",
-  },
-];
-
 const initialFormValues = {
   name: "",
   email: "",
+  phone: "",
   subject: "",
   message: "",
 };
 
+const idleState = { status: "idle", message: "" };
+const feedbackDurationMs = 8000;
+
 const ContactUs = () => {
-  const contactEmail = "justagirlhub@gmail.com";
   const contactEndpoint = process.env.REACT_APP_CONTACT_FORM_ENDPOINT;
   const [formValues, setFormValues] = useState(initialFormValues);
-  const [submitState, setSubmitState] = useState({
-    status: "idle",
-    message: "",
-  });
+  const [submitState, setSubmitState] = useState(idleState);
+
+  useEffect(() => {
+    if (!submitState.message) return;
+
+    const timer = window.setTimeout(() => setSubmitState(idleState), feedbackDurationMs);
+    return () => window.clearTimeout(timer);
+  }, [submitState]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
+    if (submitState.message) setSubmitState(idleState);
     setFormValues((currentValues) => ({
       ...currentValues,
       [name]: value,
@@ -54,16 +45,15 @@ const ContactUs = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (!contactEndpoint) {
-      const subject = encodeURIComponent(`Contact Form: ${formValues.subject}`);
-      const body = encodeURIComponent(
-        `Name: ${formValues.name}\nEmail: ${formValues.email}\n\n${formValues.message}`
-      );
+    if (!formValues.phone.trim()) {
+      setSubmitState({ status: "error", message: "Please enter a phone number we can reach you on." });
+      return;
+    }
 
-      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    if (!contactEndpoint) {
       setSubmitState({
-        status: "fallback",
-        message: `Your email app should open now with the message addressed to ${contactEmail}. Add a form endpoint later to send messages directly from the site.`,
+        status: "error",
+        message: "Your message hasn't been sent. Please try again later or contact us on WhatsApp.",
       });
       return;
     }
@@ -115,22 +105,38 @@ const ContactUs = () => {
         </div>
       </section>
 
-      <section className="contact__main">
-        <form className="contact__form" onSubmit={handleSubmit} id="contact-form">
-          <div>
-            <p className="contact__label">Send a Message</p>
-            <h2>Tell us what you need help with.</h2>
-            <p className="contact__intro">
-              Fill the form below and we will get back to you as soon as we can.
-            </p>
-          </div>
+      <section className="contact-layout">
+        <aside className="direct-contact" aria-labelledby="direct-title">
+          <p className="contact-label">Support details</p>
+          <h2 id="direct-title">Prefer a direct line?</h2>
+          <p>Call or chat with us about your order. We reply during business hours.</p>
 
-          <div className="contact__fields">
+          <div className="contact-links">
+            <a href="tel:+2349077967230">
+              <FontAwesomeIcon icon={faPhone} />
+              <span>Call us <small>+234 907 796 7230</small></span>
+            </a>
+            <a href="https://wa.me/2349077967230" target="_blank" rel="noopener noreferrer">
+              <FontAwesomeIcon icon={faWhatsapp} />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+          <Link className="faq-link" to="/#faq">Visit the FAQ</Link>
+        </aside>
+
+        <form className="contact-form" onSubmit={handleSubmit} id="contact-form">
+          <h2>Send us a message</h2>
+          <p className="contact-welcome">
+            Hey lovely, what's on your mind? From order questions to outfit dilemmas, we're all ears.
+          </p>
+
+          <div className="contact-fields">
             <label>
               <span>Name</span>
               <input
                 type="text"
                 name="name"
+                autoComplete="name"
                 placeholder="Your name"
                 value={formValues.name}
                 onChange={handleChange}
@@ -143,6 +149,7 @@ const ContactUs = () => {
               <input
                 type="email"
                 name="email"
+                autoComplete="email"
                 placeholder="you@example.com"
                 value={formValues.email}
                 onChange={handleChange}
@@ -150,7 +157,20 @@ const ContactUs = () => {
               />
             </label>
 
-            <label className="contact__full">
+            <label>
+              <span>Phone number</span>
+              <input
+                type="tel"
+                name="phone"
+                autoComplete="tel"
+                placeholder="A number we can call"
+                value={formValues.phone}
+                onChange={handleChange}
+                required
+              />
+            </label>
+
+            <label>
               <span>Subject</span>
               <input
                 type="text"
@@ -162,11 +182,11 @@ const ContactUs = () => {
               />
             </label>
 
-            <label className="contact__full">
+            <label className="message-field">
               <span>Message</span>
               <textarea
                 name="message"
-                rows="6"
+                rows="4"
                 placeholder="Share the details here..."
                 value={formValues.message}
                 onChange={handleChange}
@@ -175,11 +195,10 @@ const ContactUs = () => {
             </label>
           </div>
 
-          <div className="contact__actions">
+          <div className="contact-actions">
             <Button
               type="submit"
               variant="primary"
-              className="contact__btn"
               disabled={submitState.status === "submitting"}
             >
               <FontAwesomeIcon icon={faPaperPlane} />
@@ -189,101 +208,12 @@ const ContactUs = () => {
             </Button>
 
             {submitState.message && (
-              <p className={`contact__note contact__note--${submitState.status}`}>
+              <p role="status" className="contact-note" data-status={submitState.status}>
                 {submitState.message}
               </p>
             )}
           </div>
         </form>
-
-        <aside className="contact__info">
-          <div>
-            <p className="contact__label">Support Details</p>
-            <h2>Prefer a direct line instead?</h2>
-            <p className="contact__intro">
-              If your issue is urgent or you want a faster reply, use the details below.
-            </p>
-          </div>
-
-          <div className="contact__list">
-            <a href="tel:+2349077967230" className="contact__item">
-              <span className="contact__icon">
-                <FontAwesomeIcon icon={faPhone} />
-              </span>
-              <span>
-                <strong>Phone</strong>
-                <small>+234 907 796 7230</small>
-              </span>
-            </a>
-
-            <a href={`mailto:${contactEmail}`} className="contact__item">
-              <span className="contact__icon">
-                <FontAwesomeIcon icon={faEnvelope} />
-              </span>
-              <span>
-                <strong>Email</strong>
-                <small>{contactEmail}</small>
-              </span>
-            </a>
-
-            <div className="contact__item">
-              <span className="contact__icon">
-                <FontAwesomeIcon icon={faLocationDot} />
-              </span>
-              <span>
-                <strong>Location</strong>
-                <small>Oshiri, Ikeja, Lagos, Nigeria</small>
-              </span>
-            </div>
-
-            <div className="contact__item">
-              <span className="contact__icon">
-                <FontAwesomeIcon icon={faClock} />
-              </span>
-              <span>
-                <strong>Response Time</strong>
-                <small>We aim to reply as quickly as possible during active business hours.</small>
-              </span>
-            </div>
-          </div>
-
-          <a
-            className="contact__btn contact__btn--wa"
-            href="https://wa.me/2349077967230"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FontAwesomeIcon icon={faWhatsapp} />
-            <span>Message us on WhatsApp</span>
-          </a>
-        </aside>
-      </section>
-
-      <section className="contact__topics">
-        <div>
-          <p className="contact__label">What You Can Reach Out About</p>
-          <h2>We want getting help to feel simple, not stressful.</h2>
-        </div>
-
-        <div className="contact__grid">
-          {supportTopics.map((topic) => (
-            <article key={topic.title} className="contact__card">
-              <h3>{topic.title}</h3>
-              <p>{topic.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="contact__cta">
-        <div>
-          <p className="contact__label">Need A Quick Answer First?</p>
-          <h2>You might find it faster in our FAQ section.</h2>
-        </div>
-
-        <Button className="contact__btn" variant="secondary" to="/#faq">
-          Visit FAQ
-        </Button>
       </section>
     </main>
   );
