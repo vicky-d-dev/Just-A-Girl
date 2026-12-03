@@ -214,6 +214,12 @@
     gap: 15px;
   }
 
+  .shop-category-controls-left,
+  .shop-search,
+  .shop-search:focus-within,
+  .shop-search[data-filled="true"] {
+    width: 100%;
+  }
 }
 
 /* Tablets and phablets */
@@ -230,10 +236,6 @@
   .sort-by {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .shop-category-controls-left {
-    width: 100%;
   }
 
   .pagination {
@@ -269,11 +271,6 @@
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
-  }
-
-  .shop-search:focus-within,
-  .shop-search[data-filled="true"] {
-    width: 100%;
   }
 
   .sort-by label,
