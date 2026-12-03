@@ -32,7 +32,7 @@ The result is a cleaner, more consistent ecommerce frontend that feels more port
 - Product detail page with quantity control and related products
 - Search page and live search suggestions
 - Cart and wishlist flows
-- Checkout flow with delivery details, payment choice, and bank transfer receipt upload
+- Checkout with delivery details, an expandable order summary, and a simulated bank transfer (no payment or receipt required)
 - About, contact, and support pages
 - Responsive navbar, mobile navigation tab, and footer
 - Shared CTA button system
@@ -62,6 +62,15 @@ Create a production build:
 ```bash
 npm run build
 ```
+
+## Where to make changes
+- `src/pages` contains the screens registered in `src/App.js`. A page assembles its sections or uses a shared component directly.
+- `src/sections` groups each page's own pieces; `src/shared` holds components used in multiple places. Site navigation and the footer live in `src/layout`.
+- `src/styles` follows the same paths: for example, `src/sections/home/TopSellers.js` uses `src/styles/sections/home/TopSellers.css`. Pages only have styles when needed.
+- `src/pages/services` holds the services overview, consultations, and personal shopper screens. They reuse `ServiceIntro` and `ServiceCards` from `src/sections/services`. Tracking, returns, and policies live in `src/pages/support`.
+- `src/pages/ProductDetails.js` displays one product; `src/products/catalog.js` lists all products.
+- `src/products` contains the catalog, search rules, and cart/wishlist state. Imported images stay in `src/assets`.
+- `src/tests` holds the tests. Run them once with `npm test -- --watchAll=false --runInBand`. The runner loads `src/setupTests.js` automatically.
 
 ## Future Improvements
 - backend authentication flow

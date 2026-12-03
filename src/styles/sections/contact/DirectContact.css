@@ -1,0 +1,83 @@
+.direct-contact {
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 50px rgba(18, 18, 18, 0.05);
+}
+
+.direct-contact {
+  background: var(--color-nav-bg);
+}
+
+.direct-contact h2 {
+  margin: 0;
+  color: var(--color-text);
+  font: 600 clamp(1.4rem, 2.2vw, 1.9rem) / 1.2 var(--font-body);
+}
+
+.contact-label {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.direct-contact h2 + p {
+  margin: var(--space-sm) 0;
+  max-width: 34ch;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.contact-links {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact-links svg {
+  width: 20px;
+  color: var(--color-primary);
+}
+
+.contact-links small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.94rem;
+  font-weight: 400;
+}
+
+.contact-links a:hover span,
+.faq-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.faq-link {
+  color: var(--color-primary);
+}
+
+.direct-contact a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .direct-contact {
+    padding: var(--space-md);
+    border-radius: 24px;
+  }
+}

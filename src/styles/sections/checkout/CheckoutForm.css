@@ -1,0 +1,96 @@
+.ck-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ck-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.ck-grid + .ck-grid {
+  margin-top: 14px;
+}
+
+.ck-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ck-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ck-field span {
+  color: #3a2c2c;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ck-field input,
+.ck-field select,
+.ck-field textarea {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(18, 18, 18, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--color-text);
+  font: inherit;
+  padding: 0 16px;
+  outline: 0;
+}
+
+.ck-field textarea {
+  min-height: 120px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.ck-pay {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid rgba(18, 18, 18, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.ck-pay + .ck-pay {
+  margin-top: 10px;
+}
+
+.ck-pay input {
+  margin-top: 3px;
+}
+
+.ck-pay:has(input:disabled) {
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.ck-pay strong,
+.ck-pay small {
+  display: block;
+}
+
+.ck-pay strong {
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.ck-pay small {
+  color: #6a5c5c;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 640px) {
+  .ck-grid--two {
+    grid-template-columns: 1fr;
+  }
+}

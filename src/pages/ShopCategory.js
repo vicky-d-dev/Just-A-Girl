@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { ProductContext } from "../products/ProductContext";
-import ProductListing from "../products/ProductListing";
+import ProductListing from "../shared/ProductListing";
 
 const ShopCategory = ({ category }) => {
   const { products } = useContext(ProductContext);
@@ -10,6 +10,7 @@ const ShopCategory = ({ category }) => {
 
   return (
     <ProductListing
+      category={category}
       products={filteredProducts}
     />
   );

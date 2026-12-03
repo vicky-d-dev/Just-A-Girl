@@ -8,7 +8,7 @@ import {
   faEyeSlash,
 } from "@fortawesome/free-solid-svg-icons";
 import authBg from "../../assets/hero/homecurated.jpg";
-import "./Auth.css";
+import "../../styles/pages/auth/Auth.css";
 
 const Signup = () => {
   const navigate = useNavigate();

@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState } from "react";
-import products from "./products";
+import products from "./catalog";
 
 export const ProductContext = createContext();
 
@@ -19,8 +19,22 @@ const readStoredValue = (key, fallback) => {
   }
 };
 
+const getProductById = (productId) =>
+  products.find((product) => product.id === productId);
+
+const isPositiveQuantity = (quantity) => Number.isInteger(quantity) && quantity > 0;
+
+function readSavedCart() {
+  const savedCart = readStoredValue(CART_STORAGE_KEY, []);
+  if (!Array.isArray(savedCart)) return [];
+
+  return savedCart.filter(
+    (item) => isPositiveQuantity(item?.quantity) && getProductById(item.productId)
+  );
+}
+
 const ProductProvider = ({ children }) => {
-  const [cart, setCart] = useState(() => readStoredValue(CART_STORAGE_KEY, []));
+  const [cart, setCart] = useState(readSavedCart);
   const [wishlist, setWishlist] = useState(() =>
     readStoredValue(WISHLIST_STORAGE_KEY, [])
   );
@@ -33,10 +47,9 @@ const ProductProvider = ({ children }) => {
     window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist));
   }, [wishlist]);
 
-  const getProductById = (productId) =>
-    products.find((product) => product.id === productId);
-
   const addToCart = (productId, quantity = 1) => {
+    if (!getProductById(productId) || !isPositiveQuantity(quantity)) return;
+
     setCart((currentCart) => {
       const existingItem = currentCart.find((item) => item.productId === productId);
 
@@ -59,6 +72,8 @@ const ProductProvider = ({ children }) => {
   };
 
   const updateCartQuantity = (productId, quantity) => {
+    if (!Number.isInteger(quantity)) return;
+
     if (quantity <= 0) {
       removeFromCart(productId);
       return;
@@ -101,20 +116,10 @@ const ProductProvider = ({ children }) => {
 
   const isInWishlist = (productId) => wishlist.includes(productId);
 
-  const cartItems = cart
-    .map((item) => {
-      const product = getProductById(item.productId);
-
-      if (!product) {
-        return null;
-      }
-
-      return {
-        ...product,
-        quantity: item.quantity,
-      };
-    })
-    .filter(Boolean);
+  const cartItems = cart.map(({ productId, quantity }) => ({
+    ...getProductById(productId),
+    quantity,
+  }));
 
   const wishlistItems = wishlist
     .map((productId) => getProductById(productId))

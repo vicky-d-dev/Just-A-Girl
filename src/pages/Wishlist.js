@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ProductContext } from "../products/ProductContext";
-import "./Wishlist.css";
+import "../styles/pages/Wishlist.css";
 
 const Wishlist = () => {
   const [addedItems, setAddedItems] = useState({});

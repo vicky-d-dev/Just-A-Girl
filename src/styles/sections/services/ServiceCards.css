@@ -1,0 +1,136 @@
+.service-sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  padding: var(--space-xl) 8%;
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.service-card__media {
+  position: relative;
+  height: 230px;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.service-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.service-card__content {
+  position: relative;
+  z-index: 1;
+  min-height: 220px;
+  margin: -108px 18px 0;
+  padding: 22px 20px 24px;
+  border: 1px solid #ece7e3;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 38px rgba(18, 18, 18, 0.07);
+}
+
+.service-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.service-card p {
+  margin: 0;
+  color: #4b4b4b;
+  line-height: 1.65;
+}
+
+.service-card__link {
+  position: absolute;
+  right: 34px;
+  bottom: 22px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #cd5656;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+@media screen and (max-width: 1024px) {
+
+  .service-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: var(--space-xl) 6%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+
+  .service-sections {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: var(--space-xl) 5%;
+  }
+
+  .service-card__content {
+    min-height: auto;
+    margin: -92px 14px 0;
+  }
+
+  .service-card__link {
+    right: 28px;
+    bottom: 18px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+
+  .service-sections {
+    gap: 16px;
+    padding: var(--space-lg) 5%;
+  }
+
+  .service-card {
+    padding-top: 10px;
+  }
+
+  .service-card__media {
+    height: 200px;
+    border-radius: 22px;
+  }
+
+  .service-card__content {
+    margin: -78px 12px 0;
+    padding: 16px 16px 20px;
+    border-radius: 20px;
+  }
+
+  .service-card h2 {
+    padding-right: 2.4rem;
+    font-size: 1rem;
+  }
+
+  .service-card p {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .service-card__link {
+    width: 38px;
+    height: 38px;
+    right: 24px;
+    bottom: 16px;
+    font-size: 0.86rem;
+  }
+}
