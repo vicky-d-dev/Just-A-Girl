@@ -3,6 +3,7 @@ import { searchProducts } from "../../products/productSearch";
 import "./SearchBar.css";
 
 const SearchBar = ({
+  inputRef,
   products,
   value,
   onChange,
@@ -53,6 +54,8 @@ const SearchBar = ({
 
     if (onSubmit) {
       onSubmit(query);
+    } else {
+      inputRef?.current?.blur();
     }
   };
 
@@ -68,6 +71,7 @@ const SearchBar = ({
     <div className={`searchbar ${className}`.trim()} ref={wrapRef}>
       <form className="searchbar__form" onSubmit={handleSubmit}>
         <input
+          ref={inputRef}
           type="search"
           className="searchbar__input"
           placeholder={placeholder}
@@ -82,9 +86,11 @@ const SearchBar = ({
           onFocus={() => setFocused(true)}
           onChange={(event) => onChange(event.target.value)}
         />
-        <button type="submit" className="searchbar__submit">
-          Search
-        </button>
+        {onSubmit && (
+          <button type="submit" className="searchbar__submit">
+            Search
+          </button>
+        )}
       </form>
 
       {showDrop && (

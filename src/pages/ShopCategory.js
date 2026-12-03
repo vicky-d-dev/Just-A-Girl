@@ -10,6 +10,7 @@ const ShopCategory = ({ category }) => {
 
   return (
     <ProductListing
+      category={category}
       products={filteredProducts}
     />
   );

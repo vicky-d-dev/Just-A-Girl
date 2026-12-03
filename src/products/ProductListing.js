@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
@@ -9,34 +9,35 @@ import "../pages/ShopCategory.css";
 
 const ProductListing = ({
   products,
+  category,
   emptyMessage = "No products available yet. Updates will be released soon, stay tuned.",
 }) => {
   const navigate = useNavigate();
   const itemsPerPage = 12;
-  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedPage, setSelectedPage] = useState(1);
   const [sortOption, setSortOption] = useState("default");
   const [searchTerm, setSearchTerm] = useState("");
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const searchInput = useRef(null);
 
   useEffect(() => {
-    setCurrentPage(1);
-  }, [products, sortOption, searchTerm]);
+    setSelectedPage(1);
+  }, [category, sortOption, searchTerm]);
 
   const normalizedSearch = normQuery(searchTerm);
   const filteredProducts = searchProducts(products, searchTerm);
   const sortedProducts = sortProducts(filteredProducts, sortOption);
   const totalPages = Math.ceil(sortedProducts.length / itemsPerPage);
+  const currentPage = Math.min(selectedPage, Math.max(1, totalPages));
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const currentItems = sortedProducts.slice(startIndex, endIndex);
 
   const handlePageChange = (pageNum) => {
-    setCurrentPage(pageNum);
+    setSelectedPage(pageNum);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handlePick = (product) => {
-    setIsSearchOpen(false);
     navigate(`/product/${product.id}`);
   };
 
@@ -45,25 +46,18 @@ const ProductListing = ({
       {products.length > 0 && (
         <div className="shop-category-controls">
           <div className="shop-category-controls-left">
-            <div
-              className={`shop-search ${isSearchOpen ? "open" : ""}`}
-              onMouseEnter={() => setIsSearchOpen(true)}
-              onMouseLeave={() => {
-                if (!searchTerm) {
-                  setIsSearchOpen(false);
-                }
-              }}
-            >
+            <div className="shop-search" data-filled={Boolean(searchTerm)}>
               <button
                 type="button"
                 className="shop-search-toggle"
                 aria-label="Open product search"
-                onClick={() => setIsSearchOpen((current) => !current)}
+                onClick={() => searchInput.current.focus()}
               >
                 <FontAwesomeIcon icon={faMagnifyingGlass} />
               </button>
 
               <SearchBar
+                inputRef={searchInput}
                 products={products}
                 value={searchTerm}
                 onChange={setSearchTerm}

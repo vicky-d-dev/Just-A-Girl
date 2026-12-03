@@ -77,6 +77,7 @@
 
 .shop-category-controls-left {
   display: flex;
+  max-width: 100%;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
@@ -90,29 +91,33 @@
 }
 
 .shop-search {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0;
   border: 1px solid #d9d4d4;
   border-radius: 999px;
-  background-color: #fff9f9;
+  background: #fff9f9;
   overflow: hidden;
-  transition: width 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: width 0.3s ease, border-color 0.3s ease;
   width: 46px;
-  min-width: 46px;
+  max-width: 100%;
 }
 
-.shop-search:hover,
 .shop-search:focus-within,
-.shop-search.open {
-  width: 260px;
+.shop-search[data-filled="true"] {
+  width: 280px;
+  overflow: visible;
+  z-index: 1;
   border-color: #cd5656;
-  box-shadow: 0 12px 24px rgba(205, 86, 86, 0.12);
 }
 
 .shop-search-toggle {
-  width: 46px;
-  height: 46px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: none;
   background: transparent;
   color: #cd5656;
@@ -120,28 +125,17 @@
   flex-shrink: 0;
 }
 
-.shop-search-input {
+.shop-search-bar {
+  min-width: 0;
+}
+
+.shop-search input {
+  appearance: none;
+  min-width: 0;
   border: none;
-  outline: none;
+  border-radius: 0;
   background: transparent;
-  font-size: 14px;
-  color: #333;
-  width: 0;
-  opacity: 0;
-  padding: 0;
-  transition: width 0.3s ease, opacity 0.2s ease, padding 0.3s ease;
-}
-
-.shop-search:hover .shop-search-input,
-.shop-search:focus-within .shop-search-input,
-.shop-search.open .shop-search-input {
-  width: 100%;
-  opacity: 1;
-  padding: 0 16px 0 0;
-}
-
-.shop-search-input::placeholder {
-  color: #9a8f8f;
+  padding-inline: 0 14px;
 }
 
 .sort-by {
@@ -220,12 +214,6 @@
     gap: 15px;
   }
 
-  .shop-search:hover,
-  .shop-search:focus-within,
-  .shop-search.open {
-    width: 220px;
-  }
-
 }
 
 /* Tablets and phablets */
@@ -283,10 +271,8 @@
     gap: 12px;
   }
 
-  .shop-search,
-  .shop-search:hover,
   .shop-search:focus-within,
-  .shop-search.open {
+  .shop-search[data-filled="true"] {
     width: 100%;
   }
 
@@ -311,6 +297,12 @@
   .no-products {
     font-size: 16px;
     padding: 40px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-search {
+    transition: none;
   }
 }
 
@@ -342,15 +334,4 @@
   .item-count {
     font-size: 12px;
   }
-}
-
-
- 
-
-.shop-search {
-  position: relative;
-}
-
-.shop-search-bar {
-  width: 100%;
 }
