@@ -1,0 +1,31 @@
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: var(--space-xl) 8%;
+  background: var(--color-nav-bg);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+@media (max-width: 960px) {
+  .contact {
+    padding: var(--space-xl) 6%;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact {
+    gap: var(--space-lg);
+    padding: var(--space-lg) 5%;
+  }
+}

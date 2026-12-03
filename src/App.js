@@ -1,21 +1,21 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ProductProvider from './products/ProductContext';
-import Navbar from './layout/navbar/Navbar';
+import Navbar from './layout/navigation/Navbar';
 import Footer from './layout/Footer';
 import ScrollToTop from './layout/ScrollToTop';
-import Home from './pages/home/Home';
+import Home from './pages/Home';
 import Shop from './pages/Shop';
 import ShopCategory from './pages/ShopCategory';
 import Product from './pages/Product';
 import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
-import Checkout from './pages/checkout/Checkout';
+import Checkout from './pages/Checkout';
 import Login from './pages/auth/Login';
 import Signup from './pages/auth/Signup';
 import Search from './pages/Search';
-import AboutUs from './pages/AboutUs';
-import ContactUs from './pages/ContactUs';
+import About from './pages/About';
+import Contact from './pages/Contact';
 
 import Services from './pages/services/Services';
 import TrackOrder from './pages/services/TrackOrder';
@@ -53,7 +53,7 @@ function App() {
             <Route path="/search" element={<Search />} />
 
             {/* About + Services & utility pages */}
-            <Route path="/aboutUs" element={<AboutUs />} />
+            <Route path="/aboutUs" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/track-order" element={<TrackOrder />} />
             <Route path="/shipping-returns" element={<ShippingReturns />} />
@@ -62,7 +62,7 @@ function App() {
             <Route path="/policies" element={<Policies />} />
 
             {/* Contact */}
-            <Route path="/contact-us" element={<ContactUs />} />
+            <Route path="/contact-us" element={<Contact />} />
           </Routes>
           <Footer />
         </BrowserRouter>

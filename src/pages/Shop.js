@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import ProductListing from "../products/ProductListing";
+import ProductListing from "../shared/ProductListing";
 import { ProductContext } from "../products/ProductContext";
 
 const Shop = () => {

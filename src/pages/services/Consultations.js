@@ -1,5 +1,5 @@
 import React from "react";
-import ServicePageLayout from "./ServicePageLayout";
+import ServicePageLayout from "../../shared/ServicePageLayout";
 import consultationHero from "../../assets/hero/skin5.jpg";
 import routineImage from "../../assets/glow-room/skin7.webp";
 import goalsImage from "../../assets/glow-room/skin11.webp";

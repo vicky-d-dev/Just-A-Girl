@@ -1,5 +1,5 @@
 import React from "react";
-import "./Policies.css";
+import "../../styles/pages/services/Policies.css";
 
 const Policies = () => {
   return (

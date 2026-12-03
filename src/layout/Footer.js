@@ -13,7 +13,7 @@ import {
   faPhone,
 } from "@fortawesome/free-solid-svg-icons";
 import brandLogo from "../assets/brand/logo-main.png";
-import "./Footer.css";
+import "../styles/layout/Footer.css";
 
 const Footer = () => {
   const contactEmail = "justagirlhub@gmail.com";

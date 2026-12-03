@@ -1,5 +1,5 @@
 import React from "react";
-import ServicePageLayout from "./ServicePageLayout";
+import ServicePageLayout from "../../shared/ServicePageLayout";
 import serviceHero from "../../assets/hero/homedel.jpg";
 import personalShopperImage from "../../assets/hero/homecurated.jpg";
 import consultationImage from "../../assets/hero/skin5.jpg";

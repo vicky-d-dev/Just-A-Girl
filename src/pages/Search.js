@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ProductContext } from "../products/ProductContext";
-import ProductCard from "../products/ProductCard";
+import ProductCard from "../shared/ProductCard";
 import { normQuery, searchProducts, sortProducts } from "../products/productSearch";
-import "./Search.css";
+import "../styles/pages/Search.css";
 
 const ITEMS_PER_PAGE = 12;
 

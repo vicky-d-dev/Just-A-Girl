@@ -3,7 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUnlock, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import authBg from "../../assets/hero/home4.jpg";
-import "./Auth.css";
+import "../../styles/pages/auth/Auth.css";
 
 const Login = () => {
   const [email, setEmail] = useState("");

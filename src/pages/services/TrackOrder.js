@@ -1,6 +1,6 @@
 import React from "react";
-import Button from "../../shared/Button/Button";
-import "./SupportPages.css";
+import Button from "../../shared/Button";
+import "../../styles/pages/services/SupportPages.css";
 
 const TrackOrder = () => {
   return (

@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { useParams } from "react-router-dom";
 import { ProductContext } from "../products/ProductContext";
-import ProductDisplay from "../products/ProductDisplay";
+import ProductDisplay from "../sections/product/ProductDisplay";
 
 const Product = () => {
   const { products } = useContext(ProductContext);
