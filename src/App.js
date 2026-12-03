@@ -18,11 +18,11 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 
 import Services from './pages/services/Services';
-import TrackOrder from './pages/services/TrackOrder';
-import ShippingReturns from './pages/services/ShippingReturns';
+import TrackOrder from './pages/support/TrackOrder';
+import ShippingReturns from './pages/support/ShippingReturns';
 import PersonalShopper from './pages/services/PersonalShopper';
 import Consultations from './pages/services/Consultations';
-import Policies from './pages/services/Policies';
+import Policies from './pages/support/Policies';
 
 function App() {
   return (

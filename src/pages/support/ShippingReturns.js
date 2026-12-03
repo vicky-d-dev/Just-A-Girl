@@ -1,23 +1,24 @@
 import React from "react";
 import Button from "../../shared/Button";
-import "../../styles/pages/services/SupportPages.css";
+import "../../styles/pages/support/SupportPages.css";
 
-const TrackOrder = () => {
+const ShippingReturns = () => {
   return (
     <section className="sup">
       <div className="sup__card">
-        <p className="sup__tag">Track Order</p>
+        <p className="sup__tag">Shipping &amp; Returns</p>
         <h1>This page is in progress.</h1>
         <p className="sup__text">
-          Order tracking will be added here once that flow is ready. For now,
-          if you need an update on an order, reach out to us directly.
+          A fuller shipping and returns guide will live here soon. Until then,
+          please contact us directly if you need delivery, return, or damaged
+          item support.
         </p>
         <div className="sup__actions">
           <Button to="/contact-us" variant="primary" className="sup__btn">
             Contact Us
           </Button>
-          <Button to="/#faq" variant="secondary" className="sup__btn">
-            Check FAQ
+          <Button to="/policies" variant="secondary" className="sup__btn">
+            View Policies
           </Button>
         </div>
       </div>
@@ -25,4 +26,4 @@ const TrackOrder = () => {
   );
 };
 
-export default TrackOrder;
+export default ShippingReturns;
