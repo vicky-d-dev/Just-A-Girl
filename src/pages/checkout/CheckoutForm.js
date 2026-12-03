@@ -1,8 +1,6 @@
 import React from "react";
 
 const CheckoutForm = ({ form, onChange, states }) => {
-  const isBankTransfer = form.payment === "bank-transfer";
-
   return (
     <div className="ck-form">
       <section className="ck-card">
@@ -124,78 +122,27 @@ const CheckoutForm = ({ form, onChange, states }) => {
           <input
             type="radio"
             name="payment"
-            value="pay-on-delivery"
-            checked={form.payment === "pay-on-delivery"}
-            onChange={(event) => onChange("payment", event.target.value)}
-          />
-          <span>
-            <strong>Pay on delivery</strong>
-            <small>Best for local confirmation before handoff.</small>
-          </span>
-        </label>
-
-        <label className="ck-pay">
-          <input
-            type="radio"
-            name="payment"
             value="bank-transfer"
+            required
             checked={form.payment === "bank-transfer"}
             onChange={(event) => onChange("payment", event.target.value)}
           />
           <span>
-            <strong>Bank transfer</strong>
-            <small>We confirm account details after order placement.</small>
+            <strong>Bank transfer (demo)</strong>
+            <small>No money or receipt is needed to try this checkout.</small>
           </span>
         </label>
-
-        {isBankTransfer && (
-          <div className="ck-bank">
-            <div className="ck-bank__info">
-              <p className="ck-bank__label">Transfer details</p>
-              <h3>Just A Girl Store</h3>
-              <div className="ck-bank__rows">
-                <div className="ck-bank__row">
-                  <span>Bank</span>
-                  <strong>Bank</strong>
-                </div>
-                <div className="ck-bank__row">
-                  <span>Account number</span>
-                  <strong>2034567891</strong>
-                </div>
-                <div className="ck-bank__row">
-                  <span>Account name</span>
-                  <strong>Just A Girl Store</strong>
-                </div>
-              </div>
-            </div>
-
-            <label className="ck-field ck-field--file">
-              <span>Upload payment receipt</span>
-              <input
-                type="file"
-                accept=".jpg,.jpeg,.png,.pdf"
-                onChange={(event) => onChange("receipt", event.target.files?.[0] || null)}
-                required={isBankTransfer}
-              />
-              <small>
-                Accepted formats: JPG, PNG, or PDF.
-                {form.receipt ? ` Selected: ${form.receipt.name}` : ""}
-              </small>
-            </label>
-          </div>
-        )}
 
         <label className="ck-pay">
           <input
             type="radio"
             name="payment"
-            value="card-payment-soon"
-            checked={form.payment === "card-payment-soon"}
-            onChange={(event) => onChange("payment", event.target.value)}
+            value="card"
+            disabled
           />
           <span>
             <strong>Card payment</strong>
-            <small>Coming soon for direct online checkout.</small>
+            <small>Coming soon</small>
           </span>
         </label>
       </section>

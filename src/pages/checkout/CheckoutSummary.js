@@ -1,7 +1,12 @@
-import React from "react";
+import { useState } from "react";
 import Button from "../../shared/Button/Button";
 
+const previewLimit = 2;
+
 const CheckoutSummary = ({ cartItems, subtotal, shipping, total }) => {
+  const [expanded, setExpanded] = useState(false);
+  const visibleItems = expanded ? cartItems : cartItems.slice(0, previewLimit);
+
   return (
     <aside className="ck-summary">
       <div className="ck-card ck-card--sticky">
@@ -10,8 +15,8 @@ const CheckoutSummary = ({ cartItems, subtotal, shipping, total }) => {
           <h2>Your order</h2>
         </div>
 
-        <div className="ck-items">
-          {cartItems.map((item) => (
+        <div className="ck-items" id="checkout-items">
+          {visibleItems.map((item) => (
             <article key={item.id} className="ck-item">
               <img src={item.image} alt={item.name} />
               <div className="ck-item__copy">
@@ -23,6 +28,18 @@ const CheckoutSummary = ({ cartItems, subtotal, shipping, total }) => {
             </article>
           ))}
         </div>
+
+        {cartItems.length > previewLimit && (
+          <button
+            type="button"
+            className="items-toggle"
+            aria-controls="checkout-items"
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? "Show fewer items" : "View all items"}
+          </button>
+        )}
 
         <div className="ck-totals">
           <div className="ck-row">

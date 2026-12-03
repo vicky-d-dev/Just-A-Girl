@@ -44,25 +44,6 @@
   line-height: 1.7;
 }
 
-.ck-hero__meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.ck-pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(18, 18, 18, 0.08);
-  background: var(--color-nav-bg);
-  color: var(--color-text);
-  font-weight: 600;
-}
-
 .ck-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(290px, 0.7fr);
@@ -169,6 +150,11 @@
   margin-top: 3px;
 }
 
+.ck-pay:has(input:disabled) {
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
 .ck-pay strong,
 .ck-pay small {
   display: block;
@@ -182,61 +168,6 @@
 .ck-pay small {
   color: #6a5c5c;
   line-height: 1.6;
-}
-
-.ck-bank {
-  margin: 14px 0 10px;
-  padding: 16px;
-  border: 1px solid rgba(18, 18, 18, 0.08);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.48);
-}
-
-.ck-bank__label {
-  margin: 0 0 8px;
-  color: var(--color-primary);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.ck-bank h3 {
-  margin: 0 0 12px;
-  color: var(--color-text);
-  font-size: 1rem;
-}
-
-.ck-bank__rows {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.ck-bank__row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.58);
-}
-
-.ck-bank__row span {
-  color: #665b5b;
-  font-size: 0.84rem;
-}
-
-.ck-bank__row strong {
-  color: var(--color-text);
-  font-size: 0.9rem;
-}
-
-.ck-field--file small {
-  color: #6a5c5c;
-  font-size: 0.78rem;
-  line-height: 1.5;
 }
 
 .ck-summary {
@@ -279,6 +210,18 @@
   margin: 0;
   color: #665b5b;
   font-size: 0.78rem;
+}
+
+.items-toggle {
+  margin: 0 0 14px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .ck-totals {

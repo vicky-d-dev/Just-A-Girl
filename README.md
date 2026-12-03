@@ -32,7 +32,7 @@ The result is a cleaner, more consistent ecommerce frontend that feels more port
 - Product detail page with quantity control and related products
 - Search page and live search suggestions
 - Cart and wishlist flows
-- Checkout flow with delivery details, payment choice, and bank transfer receipt upload
+- Checkout with delivery details, an expandable order summary, and a simulated bank transfer (no payment or receipt required)
 - About, contact, and support pages
 - Responsive navbar, mobile navigation tab, and footer
 - Shared CTA button system

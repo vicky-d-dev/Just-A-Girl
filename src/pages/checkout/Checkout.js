@@ -43,8 +43,7 @@ const initialForm = {
   state: "",
   city: "",
   note: "",
-  payment: "pay-on-delivery",
-  receipt: null,
+  payment: "",
 };
 
 const Checkout = () => {
@@ -75,16 +74,14 @@ const Checkout = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (cartItems.length === 0) {
+    if (!cartItems.length || !event.currentTarget.reportValidity() || form.payment !== "bank-transfer") {
       return;
     }
 
     setOrderInfo({
       name: `${form.firstName} ${form.lastName}`.trim(),
-      email: form.email,
       state: form.state,
       city: form.city,
-      payment: form.payment,
       itemCount: cartCount,
       total: formatPrice(total),
     });
@@ -97,11 +94,11 @@ const Checkout = () => {
     return (
       <section className="ck-page">
         <div className="ck-done">
-          <p className="ck-tag">Order Received</p>
+          <p className="ck-tag">Order summary</p>
           <h1>Your checkout is complete.</h1>
           <p className="ck-done__text">
-            Thanks {orderInfo.name || "there"}, your order request has been staged.
-            We would contact you through {orderInfo.email} for the next step.
+            Thanks, {orderInfo.name}. This was a demo bank transfer.
+            No payment was taken and no order will be shipped.
           </p>
 
           <div className="ck-done__grid">
@@ -121,7 +118,7 @@ const Checkout = () => {
             </div>
             <div className="ck-done__item">
               <span>Payment</span>
-              <strong>{orderInfo.payment.replace(/-/g, " ")}</strong>
+              <strong>Bank transfer (demo)</strong>
             </div>
           </div>
 
@@ -160,14 +157,6 @@ const Checkout = () => {
           </p>
         </div>
 
-        <div className="ck-hero__meta">
-          <div className="ck-pill">
-            <span>{cartCount} item{cartCount === 1 ? "" : "s"}</span>
-          </div>
-          <div className="ck-pill">
-            <span>Subtotal ₦{formatPrice(subtotal)}</span>
-          </div>
-        </div>
       </div>
 
       <form className="ck-layout" onSubmit={handleSubmit}>
